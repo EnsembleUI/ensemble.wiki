@@ -46,7 +46,7 @@ else if (actionType == ActionType.updateBadgeCount) {
 ```
 
 ## Register the Action to be executed
-- in ActionInvokable's methods(), add your entry to _generateFromActionTypes().
+- in ActionInvokable's methods(), add your entry to _generateFromActionTypes(). This will call your Action's execute() method automatically.
 ```
 abstract class ActionInvokable with Invokable {
   ...
