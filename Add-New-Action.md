@@ -59,3 +59,6 @@ abstract class ActionInvokable with Invokable {
   }
   ...
 }
+
+## Update schema to surface the new Action to the user.
+- Go to Studio and update actionSchema.ts.
