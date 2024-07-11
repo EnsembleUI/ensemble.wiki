@@ -1,3 +1,3 @@
 - [Home](Home)
 - Guides
-  - [Create a new Action](#Add-New-Action)
+  - [Add a new Action](#Add-New-Action)
