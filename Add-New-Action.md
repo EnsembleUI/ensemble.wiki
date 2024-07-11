@@ -7,7 +7,7 @@ class UpdateBadgeCountAction extends EnsembleAction {
   UpdateBadgeCountAction(this.count);
 
   // dynamic as an input can be its original type (number) or an expression (string)
-  final dynamic _count;
+  final dynamic count;
 
   // This is how we create the Action from a data map.
   // This will work in both YAML as well as Javascript.
@@ -22,12 +22,14 @@ class UpdateBadgeCountAction extends EnsembleAction {
 
   // execute this action. We'll show how to invoke this later.
   @override
-  Future<dynamic> execute(BuildContext context, ScopeManager scopeManager) {
-    int? count = Utils.optionalInt(scopeManager.dataContext.eval(_count));
-    if (count != null) {
-      return AppBadger().updateBadge(count);
+  Future<boolean> execute(BuildContext context, ScopeManager scopeManager) {
+    // we have to evaluate the expression (if any) at the execution time (and not before)
+    int? evalCount = Utils.optionalInt(scopeManager.dataContext.eval(count));
+    if (evalCount != null) {
+      // run your Action logic here
+      // if it is async return it here
     }
-    return Future.value(null);
+    return Future.value(true);
   }
 }
 ```
@@ -42,3 +44,18 @@ else if (actionType == ActionType.updateBadgeCount) {
 }
 ...
 ```
+
+## Register the Action to be executed
+- in ActionInvokable's methods(), add your entry to _generateFromActionTypes().
+```
+abstract class ActionInvokable with Invokable {
+  ...
+  @override
+  Map<String, Function> methods() {
+    return _generateFromActionTypes([
+      ... other existing action types,
+      ActionType.updateBadgeCount,
+    ]);
+  }
+  ...
+}
