@@ -264,7 +264,7 @@ Then merge the PR:
 
 ## Important Notes
 
-Do **not merge the preview PR without validating the preview link**.
+A module is considered complete only when:
 
 - Studio supports the module
 - Schema works correctly
